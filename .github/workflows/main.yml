@@ -9,8 +9,11 @@ jobs:
     timeout-minutes: 90
 
     steps:
-      - name: Verify Xcode and install dependencies
+      - name: Select Xcode 27.2 and install dependencies
         run: |
+          if [ -d "/Applications/Xcode_27.2.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          fi
           xcodebuild -version
           xcodebuild -downloadComponent MetalToolchain
           brew install xcodegen zstd glslang
@@ -34,7 +37,7 @@ jobs:
       - name: Build IPA
         run: |
           cd nxnative
-          ../.venv/bin/python scripts/build_ipa_from_nsp.py ../game_files -k ../prod.keys
+          ../.venv/bin/python scripts/build_ipa_from_nsp.py ../game_files -k ../prod.keys --allow-other-metal
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
