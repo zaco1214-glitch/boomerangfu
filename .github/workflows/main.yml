@@ -21,8 +21,8 @@ jobs:
       - name: Download game zip and prod.keys
         run: |
           mkdir -p game_files
-          .venv/bin/gdown --fuzzy "https://drive.google.com/file/d/1TNqLxrTXJARHP63qY13mVZ8ylFslMBco/view?usp=drive_link" -O game.zip
-          .venv/bin/gdown --fuzzy "https://drive.google.com/file/d/18WAf6oTSerFDGLz0x0zSHBfedZMEbkSy/view?usp=drive_link" -O prod.keys
+          .venv/bin/gdown "1TNqLxrTXJARHP63qY13mVZ8ylFslMBco" -O game.zip
+          .venv/bin/gdown "18WAf6oTSerFDGLz0x0zSHBfedZMEbkSy" -O prod.keys
           unzip -j game.zip -d game_files -x "__MACOSX/*"
           rm game.zip
           ls -la game_files
